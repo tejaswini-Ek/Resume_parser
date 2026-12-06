@@ -1,0 +1,110 @@
+1. What are we building?
+A web application where a user uploads a resume (PDF), and an LLM extracts useful information and converts it into structured JSON.
+
+For example:
+
+Input: Resume PDF
+Tejaswini_Resume.pdf
+
+
+- Name: Tejaswini Ekandwar
+- Education: B.Tech Computer Science
+- Skills: Java, Python, React, Node.js
+- Projects: CloudHire
+- Experience: Internship details
+
+Expected AI output
+{
+  "name": "Tejaswini Ekandwar",
+  "email": "example@email.com",
+  "skills": [
+    "Java",
+    "Python",
+    "React",
+    "Node.js"
+  ],
+  "education": [
+    {
+      "degree": "B.Tech Computer Science"
+    }
+  ],
+  "experience": [],
+  "projects": [
+    "CloudHire"
+  ]
+}
+
+
+The actual extracted information will depend on the uploaded resume. The example above is illustrative.
+2. Technology stack
+Let's keep the AI backend simple initially.
+Technology	Purpose
+Python	Backend and AI logic
+FastAPI	API development
+Groq API	Access an LLM
+PyMuPDF	Extract text from PDFs
+Pydantic	Validate structured output
+MongoDB	Store parsed resumes
+React	Frontend (later)
+
+AI concepts you'll learn:
+- LLM and API integration
+- Prompt engineering
+- Structured JSON output
+- PDF text extraction
+- Hallucination prevention
+- Embeddings (advanced phase)
+- RAG (optional advanced phase)
+We won't introduce embeddings or vector databases immediately because a basic resume parser doesn't need them.
+
+3. Development roadmap
+We'll divide the project into 8 phases.
+1. Phase 1 – Project setup
+   Start here
+   - Create project folder.
+   - Initialize Python environment using uv.
+   - Install required packages.
+   - Configure Groq API key.
+   - Test your first LLM API call.
+   Deliverable: Successfully communicate with an LLM.
+2. Phase 2 – PDF text extraction
+   - Understand how PDF files are processed.
+   - Use PyMuPDF.
+   - Extract text from a resume.
+   - Handle empty or unreadable PDFs.
+   Deliverable: Print resume text in your terminal.
+3. Phase 3 – LLM integration
+   - Understand system and user prompts.
+   - Send extracted resume text to Groq.
+   - Ask the LLM to identify candidate information.
+   - Experiment with different prompts.
+   Deliverable: LLM extracts resume information.
+4. Phase 4 – Structured output
+   - Convert LLM responses into JSON.
+   - Create a Pydantic model.
+   - Validate extracted fields.
+   - Handle missing information without hallucination.
+   Deliverable: Consistent structured resume JSON.
+5. Phase 5 – FastAPI backend
+   - Create API endpoints.
+   - Upload PDF using an API.
+   - Connect PDF extraction and LLM processing.
+   - Return JSON response.
+   Deliverable: Working resume parser API.
+6. Phase 6 – MongoDB integration
+   - Store parsed resumes.
+   - Retrieve candidate information.
+   - Create APIs to list and view candidates.
+   Deliverable: Persistent resume database.
+7. Phase 7 – React frontend
+   - Resume upload interface.
+   - Display extracted information.
+   - Show candidate details.
+   - Add error and loading states.
+   Deliverable: Complete working application.
+8. Phase 8 – Advanced AI features
+   - Semantic search across resumes.
+   - Job description and resume matching.
+   - Skill gap identification.
+   - RAG-based candidate question answering.
+   Deliverable: AI-powered recruitment assistant.
